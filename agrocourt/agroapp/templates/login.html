@@ -1,0 +1,402 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | AgriManage</title>
+  <style>
+    :root {
+      --green-900: #14532d;
+      --green-700: #15803d;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --soil-900: #1c1917;
+      --soil-600: #57534e;
+      --soil-100: #f5f5f4;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, var(--green-100) 0%, #ecfccb 50%, #fef3c7 100%);
+      color: var(--soil-900);
+      line-height: 1.5;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* LEFT BRAND PANEL */
+    .brand {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(20, 83, 45, 0.92), rgba(21, 128, 61, 0.85)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><g fill='%2322c55e' opacity='0.18'><circle cx='80' cy='80' r='40'/><circle cx='520' cy='120' r='55'/><circle cx='150' cy='480' r='35'/><circle cx='470' cy='470' r='48'/></g></svg>");
+      color: var(--white);
+      padding: clamp(2rem, 5vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .brand::before {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.35), transparent 70%);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--amber-500);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    .brand-hero { position: relative; z-index: 2; max-width: 460px; }
+
+    .brand-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .brand-hero h1 span { color: var(--amber-400); }
+
+    .brand-hero p {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      opacity: 0.92;
+      margin-bottom: 2rem;
+    }
+
+    .features { list-style: none; display: grid; gap: 0.9rem; }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .features li::before {
+      content: "🌿";
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .brand-footer {
+      position: relative;
+      z-index: 2;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* RIGHT FORM PANEL */
+    .panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: clamp(2rem, 4vw, 2.75rem);
+      box-shadow: 0 20px 60px rgba(20, 83, 45, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+    }
+
+    .card h2 {
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      color: var(--green-900);
+      margin-bottom: 0.4rem;
+      font-weight: 800;
+    }
+
+    .card .subtitle {
+      color: var(--soil-600);
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* Django messages + form errors */
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid;
+    }
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .alert-success {
+      background: var(--green-100);
+      color: var(--green-900);
+      border-color: #bbf7d0;
+    }
+
+    /* Non-field errors shown above the form */
+    .nonfield-errors .alert { margin-bottom: 0.5rem; }
+
+    .field { margin-bottom: 1.1rem; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--soil-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap .icon {
+      position: absolute;
+      left: 0.85rem;
+      font-size: 1rem;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 0.8rem 0.9rem 0.8rem 2.6rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: var(--soil-100);
+      color: var(--soil-900);
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+      background: var(--white);
+    }
+
+    /* Field-level error text */
+    .field-error {
+      display: block;
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.25rem 0 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .remember { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; color: var(--soil-600); cursor: pointer; }
+    .remember input { width: 16px; height: 16px; accent-color: var(--green-700); cursor: pointer; }
+
+    .forgot {
+      font-size: 0.88rem;
+      color: var(--green-700);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 24px rgba(34, 197, 94, 0.45); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      color: var(--soil-600);
+      font-size: 0.82rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .switch {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--soil-600);
+    }
+    .switch a {
+      color: var(--green-700);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .switch a:hover { text-decoration: underline; }
+
+    /* Hide brand panel on small screens */
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+      .brand { display: none; }
+      .panel { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="split">
+    <!-- LEFT: Brand panel -->
+    <aside class="brand">
+      <div class="logo">
+        <span class="logo-mark">🌾</span>
+        <span>AgriManage</span>
+      </div>
+
+      <div class="brand-hero">
+        <h1>Cultivate <span>smarter</span>, harvest better.</h1>
+        <p>Your all-in-one platform for managing crops, livestock, fields and farm finances — designed for modern agriculture.</p>
+        <ul class="features">
+          <li>Track field activities and crop cycles in real time</li>
+          <li>Monitor inventory, equipment and labour costs</li>
+          <li>Forecast yields with weather-aware insights</li>
+          <li>Generate seasonal reports for stakeholders</li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">
+        © {% now "Y" %} AgriManage. Growing with you, season after season.
+      </div>
+    </aside>
+
+    <!-- RIGHT: Login form -->
+    <main class="panel">
+      <div class="card">
+        <h2>Welcome back 🧑‍🌾</h2>
+        <p class="subtitle">Sign in to your farm dashboard to continue.</p>
+
+        {% if messages %}
+          <div class="nonfield-errors">
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags|default:'error' }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="nonfield-errors">
+              {% for error in form.non_field_errors %}
+                <div class="alert alert-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="field">
+            <label for="id_username">Username</label>
+            <div class="input-wrap">
+              <span class="icon">👤</span>
+              <input type="text" name="username" id="id_username"
+                     value="{{ form.username.value|default:'' }}"
+                     autocomplete="username"
+                     placeholder="e.g. farmer_jane" required />
+            </div>
+           
+          </div>
+
+          <div class="field">
+            <label for="id_password">Password</label>
+            <div class="input-wrap">
+              <span class="icon">🔒</span>
+              <input type="password" name="password" id="id_password"
+                     autocomplete="current-password"
+                     placeholder="Enter your password" required />
+            </div>
+           
+          </div>
+
+          <div class="row">
+            <label class="remember">
+              <input type="checkbox" name="remember" /> Remember me
+            </label>
+            <a class="forgot" href="">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span>Sign in</span> <span>🌱</span>
+          </button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <p class="switch">
+          New to AgriManage? <a href="{% url 'register' %}">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

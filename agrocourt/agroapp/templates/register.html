@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | AgriManage</title>
+  <style>
+    :root {
+      --green-900: #14532d;
+      --green-700: #15803d;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --soil-900: #1c1917;
+      --soil-600: #57534e;
+      --soil-100: #f5f5f4;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, #ecfccb 0%, var(--green-100) 50%, #fef3c7 100%);
+      color: var(--soil-900);
+      line-height: 1.5;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* LEFT BRAND PANEL */
+    .brand {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(20, 83, 45, 0.92), rgba(21, 128, 61, 0.85)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><g fill='%2322c55e' opacity='0.18'><circle cx='80' cy='80' r='40'/><circle cx='520' cy='120' r='55'/><circle cx='150' cy='480' r='35'/><circle cx='470' cy='470' r='48'/></g></svg>");
+      color: var(--white);
+      padding: clamp(2rem, 5vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .brand::before {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.35), transparent 70%);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--amber-500);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    .brand-hero { position: relative; z-index: 2; max-width: 460px; }
+
+    .brand-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .brand-hero h1 span { color: var(--amber-400); }
+
+    .brand-hero p {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      opacity: 0.92;
+      margin-bottom: 2rem;
+    }
+
+    .benefits { list-style: none; display: grid; gap: 1rem; }
+
+    .benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .benefits .b-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .benefits strong { display: block; font-size: 0.98rem; margin-bottom: 0.1rem; }
+    .benefits span.desc { font-size: 0.82rem; opacity: 0.82; }
+
+    .brand-footer {
+      position: relative;
+      z-index: 2;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* RIGHT FORM PANEL */
+    .panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      overflow-y: auto;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      box-shadow: 0 20px 60px rgba(20, 83, 45, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+    }
+
+    .card h2 {
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      color: var(--green-900);
+      margin-bottom: 0.4rem;
+      font-weight: 800;
+    }
+
+    .card .subtitle {
+      color: var(--soil-600);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid;
+    }
+    .alert-error { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .alert-success { background: var(--green-100); color: var(--green-900); border-color: #bbf7d0; }
+
+    .nonfield-errors .alert { margin-bottom: 0.5rem; }
+
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--soil-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap .icon {
+      position: absolute;
+      left: 0.85rem;
+      font-size: 1rem;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%;
+      padding: 0.78rem 0.9rem 0.78rem 2.6rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: var(--soil-100);
+      color: var(--soil-900);
+      font-family: inherit;
+    }
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+      background: var(--white);
+    }
+
+    .field-error {
+      display: block;
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--soil-600);
+      margin-top: 0.35rem;
+      opacity: 0.85;
+    }
+
+    /* Password strength bar */
+    .strength {
+      height: 5px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .strength-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 5px;
+      transition: width 0.25s, background 0.25s;
+    }
+    .strength-text {
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      color: var(--soil-600);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 480px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.5rem 0 1.25rem;
+      font-size: 0.85rem;
+      color: var(--soil-600);
+      cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--green-700); margin-top: 2px; }
+    .check-row a { color: var(--green-700); font-weight: 600; text-decoration: none; }
+    .check-row a:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 24px rgba(34, 197, 94, 0.45); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.4rem 0;
+      color: var(--soil-600);
+      font-size: 0.82rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .switch {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--soil-600);
+    }
+    .switch a {
+      color: var(--green-700);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .switch a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+      .brand { display: none; }
+      .panel { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="split">
+    <!-- LEFT: Brand panel -->
+    <aside class="brand">
+      <div class="logo">
+        <span class="logo-mark">🌾</span>
+        <span>AgriManage</span>
+      </div>
+
+      <div class="brand-hero">
+        <h1>Plant your <span>first seed</span> today.</h1>
+        <p>Create a free account and bring your farm operations online in minutes — no setup fees, no credit card required.</p>
+        <ul class="benefits">
+          <li>
+            <span class="b-icon">📊</span>
+            <div><strong>Smart dashboard</strong><span class="desc">See crops, tasks and finances at a glance</span></div>
+          </li>
+          <li>
+            <span class="b-icon">🌦️</span>
+            <div><strong>Weather-aware planning</strong><span class="desc">Align sowing and harvest with forecasts</span></div>
+          </li>
+          <li>
+            <span class="b-icon">🚜</span>
+            <div><strong>Inventory & equipment</strong><span class="desc">Track stock, machinery and labour in one place</span></div>
+          </li>
+          <li>
+            <span class="b-icon">🔒</span>
+            <div><strong>Secure & private</strong><span class="desc">Your farm data stays yours, always</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">
+        © {% now "Y" %} AgriManage. Growing with you, season after season.
+      </div>
+    </aside>
+
+    <!-- RIGHT: Registration form -->
+    <main class="panel">
+      <div class="card">
+        <h2>Create your account 🌱</h2>
+        <p class="subtitle">Join thousands of farms managing smarter with AgriManage.</p>
+
+        {% if messages %}
+          <div class="nonfield-errors">
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags|default:'error' }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'register' %}" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="nonfield-errors">
+              {% for error in form.non_field_errors %}
+                <div class="alert alert-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="grid2">
+            <div class="field">
+              <label for="id_first_name">First name</label>
+              <div class="input-wrap">
+                <span class="icon">🧑</span>
+                <input type="text" name="first_name" id="id_first_name"
+                       value="{{ form.first_name.value|default:'' }}"
+                       placeholder="Jane" />
+              </div>
+              {% for error in form.first_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="field">
+              <label for="id_last_name">Last name</label>
+              <div class="input-wrap">
+                <span class="icon">🧑</span>
+                <input type="text" name="last_name" id="id_last_name"
+                       value="{{ form.last_name.value|default:'' }}"
+                       placeholder="Okafor" />
+              </div>
+              {% for error in form.last_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="id_username">Username</label>
+            <div class="input-wrap">
+              <span class="icon">👤</span>
+              <input type="text" name="username" id="id_username"
+                     value="{{ form.username.value|default:'' }}"
+                     autocomplete="username"
+                     placeholder="e.g. farmer_jane" required />
+            </div>
+            {% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="id_email">Email address</label>
+            <div class="input-wrap">
+              <span class="icon">✉️</span>
+              <input type="email" name="email" id="id_email"
+                     value="{{ form.email.value|default:'' }}"
+                     autocomplete="email"
+                     placeholder="jane@farm.com" required />
+            </div>
+            {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="id_farm_name">Farm name <span style="font-weight:400;opacity:.7;">(optional)</span></label>
+            <div class="input-wrap">
+              <span class="icon">🏡</span>
+              <input type="text" name="farm_name" id="id_farm_name"
+                     value="{{ form.farm_name.value|default:'' }}"
+                     placeholder="Green Valley Farm" />
+            </div>
+            {% for error in form.farm_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="id_password1">Password</label>
+              <div class="input-wrap">
+                <span class="icon">🔒</span>
+                <input type="password" name="password1" id="id_password1"
+                       autocomplete="new-password"
+                       placeholder="Create a password" required
+                       value="{{ form.password1.value|default:'' }}"
+                       oninput="checkStrength(this.value)" />
+              </div>
+              <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+              <div class="strength-text" id="strengthText">Use 8+ characters with letters, numbers & symbols.</div>
+              {% for error in form.password1.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="field">
+              <label for="id_password2">Confirm password</label>
+              <div class="input-wrap">
+                <span class="icon">🔐</span>
+                <input type="password" name="password2" id="id_password2"
+                       autocomplete="new-password"
+                       placeholder="Re-enter password" required />
+              </div>
+              {% for error in form.password2.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" name="agree_terms" required />
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" href="{% url 'login' %}">
+            <span>Create account</span> <span>🌾</span>
+          </button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <p class="switch">
+          Already have an account? <a href="{% url 'login' %}">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Lightweight password strength meter
+    function checkStrength(pw) {
+      var bar = document.getElementById('strengthBar');
+      var txt = document.getElementById('strengthText');
+      var score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+      var levels = [
+        { w: '0%',   c: '#e2e8f0', t: 'Use 8+ characters with letters, numbers & symbols.' },
+        { w: '25%',  c: '#dc2626', t: 'Weak — add length and variety.' },
+        { w: '50%',  c: '#f59e0b', t: 'Fair — mix in numbers or symbols.' },
+        { w: '75%',  c: '#22c55e', t: 'Good password.' },
+        { w: '100%', c: '#15803d', t: 'Strong password.' }
+      ];
+      var lvl = levels[pw.length === 0 ? 0 : score];
+      bar.style.width = lvl.w;
+      bar.style.background = lvl.c;
+      txt.textContent = lvl.t;
+      txt.style.color = lvl.c === '#e2e8f0' ? '#57534e' : lvl.c;
+    }
+  </script>
+</body>
+</html>
