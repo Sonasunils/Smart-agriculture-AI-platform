@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -459,7 +460,6 @@
                 <input type="password" name="password1" id="id_password1"
                        autocomplete="new-password"
                        placeholder="Create a password" required
-                       value="{{ form.password1.value|default:'' }}"
                        oninput="checkStrength(this.value)" />
               </div>
               <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
@@ -484,7 +484,7 @@
             <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
           </label>
 
-          <button type="submit" class="btn btn-primary" href="{% url 'login' %}">
+          <button type="submit" class="btn btn-primary">
             <span>Create account</span> <span>🌾</span>
           </button>
         </form>
